@@ -23,8 +23,7 @@ public class Utilidades {
 
     public static int diaSemanaAPosicion(String dia) {
         Scanner teclado = new Scanner(System.in);
-        String dias = teclado.next();
-
+        String dias = teclado.next();tf
 
         // Devuelve la posición de un día de la semana (L, M, X, J, V, S, D) dentro de la semana (0-6),
         // o -1 si no es un día válido
