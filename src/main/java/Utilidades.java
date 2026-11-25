@@ -22,6 +22,8 @@ public class Utilidades {
     }
 
     public static int diaSemanaAPosicion(String dia) {
+        String di
+
         // Devuelve la posición de un día de la semana (L, M, X, J, V, S, D) dentro de la semana (0-6),
         // o -1 si no es un día válido
         return 0; // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA

@@ -1,7 +1,8 @@
 public class Rutina {
 
     public Rutina(String nombre, int maxEjercicios, int maxEstiramientos) {
-        // Inicialización de la rutina
+        // Inicialización de la rutinak
+
     }
 
     public String getNombre() {
