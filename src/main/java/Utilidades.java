@@ -6,18 +6,37 @@ import java.util.Scanner;
 public class Utilidades {
     public static String leerCadena(Scanner teclado, String s) {
         // Muestra un mensaje y lee una cadena (línea completa) por teclado
+        System.out.print("Introduce un texto : ");
+        s = teclado.nextLine();
         return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA LEÍDA
     }
 
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         // Muestra un mensaje y lee un número por teclado (si no es un número o está fuera de rango, vuelve a
         // solicitarlo)
+        boolean valida = false;
+        while (!valida) {
+            System.out.println(mensaje + maximo + " y " + minimo);
+            String linea = teclado.nextLine();
+            int num = Integer.parseInt(linea.trim());
+            try {
+                if (num < minimo || num > maximo) {
+                    do {
+                        System.out.println("Introduzca un numero comprendido entre " + maximo + " y " + minimo);
+                        num = Integer.parseInt(linea.trim());
+                    } while (num < minimo || num > maximo);
+                }
+            } catch (NumberFormatException e) {
+                valida = false;
+            }
+        }
         return 0; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
     }
 
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
         // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
         // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
+
         return 0; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
     }
 
