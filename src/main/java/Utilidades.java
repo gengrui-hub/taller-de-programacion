@@ -41,41 +41,45 @@ public class Utilidades {
     }
 
     public static int diaSemanaAPosicion(String dia) {
-        if (dia == null){
+        if (dia == null) {
             return -1;
         }
+        int pos = 0;
         switch (dia) {
             case "L":
             case "l":
-                return 0;
+                pos = 0;
+                break;
 
             case "M":
             case "m":
-                return 1;
+                pos = 1;
+                break;
 
             case "X":
             case "x":
-                return 2;
-
+                pos = 2;
+                break;
             case "J":
             case "j":
-                return 3;
-
+                pos = 3;
+                break;
             case "V":
             case "v":
-                return 4;
-
+                pos = 4;
+                break;
             case "S":
             case "s":
-                return 5;
-
+                pos = 5;
+                break;
             case "D":
             case "d":
-                return 6;
-
+                pos = 6;
+                break;
             default:
-                return -1;
+                pos = -1;
         }
+        return pos;
 
 
         // Devuelve la posición de un día de la semana (L, M, X, J, V, S, D) dentro de la semana (0-6),
@@ -84,30 +88,39 @@ public class Utilidades {
     }
 
     public static String posicionADiaSemana(int pos) {
+        String dia = null;
         switch (pos) {
             case 0:
-                return "Lunes";
+                dia = "Lunes";
+                break;
             case 1:
-                return "Martes";
+                dia = "Martes";
+                break;
             case 2:
-                return "Miércoles";
+                dia = "Miércoles";
+                break;
 
             case 3:
-                return "Jueves";
+                dia = "Jueves";
+                break;
 
             case 4:
-                return "Viernes";
+                dia = "Viernes";
+                break;
 
             case 5:
-                return "Sábado";
+                dia = "Sábado";
+                break;
 
             case 6:
-                return "Domingo";
+                dia = "Domingo";
+                break;
 
             default:
-                return "Desconocido";
+                dia = "Desconocido";
 
         }
+        return dia;
         // Devuelve el día de la semana (Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo)
         // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
         // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
