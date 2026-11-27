@@ -36,7 +36,7 @@ public class Rutina {
             numEjercicios++;
             resultado = true;
         }
-        else System.out.println("error");
+        else System.out.print("No se pueden añadir más ejercicios.");
         // Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
     }
@@ -48,7 +48,7 @@ public class Rutina {
             numEstiramientos++;
             resultado = true;
         }
-        else System.out.println("error");
+        else System.out.print("No se pueden añadir más estiramientos.");
         // Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
     }
@@ -89,17 +89,27 @@ public class Rutina {
     }
 
     public String toRawString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(nombre).append("\n");
+        for (int i = 0; i < numEjercicios; i++) {
+            sb.append(ejercicios[i]).append("\n");
+        }
+        sb.append("ESTIRAMIENTOS\n");
+        for (int i = 0; i < numEstiramientos; i++) {
+            sb.append(estiramientos[i]).append("\n");
+        }
+        sb.append("=====\n");
         // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        return sb.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
     public int getMaxEjercicios() {
         // Devuelve el máximo de ejercicios permitidos en la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE EJERCICIOS
+        return ejercicios.length; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE EJERCICIOS
     }
 
     public int getMaxEstiramientos() {
         // Devuelve el máximo de estiramientos permitidos en la rutina
-        return 0; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
+        return estiramientos.length; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
     }
 }
