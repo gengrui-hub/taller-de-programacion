@@ -11,7 +11,7 @@ public class Rutina {
         this.numEjercicios = 0;
         this.estiramientos = new String[maxEstiramientos];
         this.numEstiramientos = 0;
-        // Inicialización de la rutinak
+        // Inicialización de la rutina
     }
 
     public String getNombre() {
