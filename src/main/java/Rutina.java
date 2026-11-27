@@ -99,7 +99,6 @@ public class Rutina {
             sb.append(estiramientos[i]).append("\n");
         }
         sb.append("=====\n");
-
         // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
         return sb.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
