@@ -36,7 +36,7 @@ public class Rutina {
             numEjercicios++;
             resultado = true;
         }
-        else System.out.print("error");
+        else System.out.println("error");
         // Añade un ejercicio a la rutina (si está completa, muestra un mensaje de error)
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
     }
@@ -48,7 +48,7 @@ public class Rutina {
             numEstiramientos++;
             resultado = true;
         }
-        else System.out.print("error");
+        else System.out.println("error");
         // Añade un estiramiento a la rutina (si está completa, muestra un mensaje de error)
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
     }
@@ -85,20 +85,11 @@ public class Rutina {
     @Override
     public String toString() {
         // Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
-        StringBuilder rutina = new StringBuilder();
-        rutina.append("Rutina ").append(":").append(nombre).append("\n");
-        rutina.append("Ejercicios ").append(":").append("\n");
-        rutina.append("- ").append("Sentadillas ").append("3").append("x").append("12").append("\n");
-        rutina.append("- ").append("Flexiones ").append("3").append("x").append("8").append("\n");
-        rutina.append("Estiramiento").append("").append(":").append("\n");
-        rutina.append("1").append(". ").append("Postura ").append("del ").append("niño ").append("\n");
-        rutina.append("2").append(". ").append("Mariposa ").append("\n");
-        return rutina.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
     public String toRawString() {
         // Devuelve una representación en forma de cadena de la rutina sin formato, para guardar en archivo
-
         return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
