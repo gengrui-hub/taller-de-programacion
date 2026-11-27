@@ -84,8 +84,19 @@ public class Rutina {
 
     @Override
     public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(nombre).append("\n");
+        for (int i = 0; i < numEjercicios; i++) {
+            sb.append(ejercicios[i]).append("\n");
+        }
+        sb.append("ESTIRAMIENTOS\n");
+        for (int i = 0; i < numEstiramientos; i++) {
+            sb.append(estiramientos[i]).append("\n");
+        }
+        sb.append("=====\n");
+        return sb.toString();
         // Devuelve una representación en forma de cadena de la rutina, para mostrar por pantalla
-        return null; // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
+        // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
     public String toRawString() {
