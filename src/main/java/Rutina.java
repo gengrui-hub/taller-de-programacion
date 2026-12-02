@@ -126,5 +126,4 @@ public class Rutina {
         // Devuelve el máximo de estiramientos permitidos en la rutina
         return estiramientos.length; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
     }
-    ///sb
 }
