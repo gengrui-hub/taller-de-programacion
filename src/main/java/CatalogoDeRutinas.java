@@ -1,9 +1,11 @@
 import java.io.IOException;
+import java.util.Locale;
 
 public class CatalogoDeRutinas {
     private String[] catalogo;
-    private Rutina rutina;
+    private Rutina[] rutinas;
     private int numRutinas;
+
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
         // Inicialización del catálogo de rutinas
         this.catalogo = new String[maxRutinasEnCatalogo];
@@ -12,17 +14,36 @@ public class CatalogoDeRutinas {
 
     public boolean agregarRutina(Rutina rutina) {
         // Añade una rutina al catálogo (si está completo, muestra un mensaje de error)
-        boolean resultado = true;
-        if (rutina == null){
+        boolean resultado = false;
+        if (rutina == null) {
             resultado = false;
+        } else if (catalogoCompleto()) {
+            System.out.print("No se pueden añadir más rutinas.");
+        } else {
+            catalogo[numRutinas + 1] = String.valueOf(rutina);
+            numRutinas++;
+            resultado = true;
         }
-        if ()
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO LA RUTINA
     }
 
     public Rutina[] buscarRutinaPorNombre(String texto) {
         // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
-        return null; // @todo MODIFICAR PARA DEVOLVER LAS RUTINAS ENCONTRADAS
+        int contador = 0;
+        for (int i = 0; i < numRutinas; i++) {
+            if (rutinas[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
+                contador++;
+            }
+        }
+        Rutina[] resultado = new Rutina[contador];
+        int pos = 0;
+        for (int i = 0; i <= resultado.length; i++) {
+            if (catalogo[i].toLowerCase().contains(texto.toLowerCase())) {
+                resultado[pos] = rutinas[i];
+                pos++;
+            }
+        }
+        return resultado; // @todo MODIFICAR PARA DEVOLVER LAS RUTINAS ENCONTRADAS
     }
 
     public void guardarRutinasEnArchivo(String nombreArchivo) throws IOException {
@@ -35,9 +56,9 @@ public class CatalogoDeRutinas {
 
     public boolean catalogoCompleto() {
         // Comprueba si el catálogo de rutinas está completo
-        boolean resultado = true;
-        if (catalogo[catalogo.length-1] != null){
-            resultado = false;
+        boolean resultado = false;
+        if (catalogo[catalogo.length - 1] != null) {
+            resultado = true;
         }
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
     }
