@@ -70,6 +70,5 @@ public class CatalogoDeRutinas {
 
     public void eliminarRutina(Rutina seleccionada) {
         // Elimina una rutina del catálogo
-        //sb
     }
 }
