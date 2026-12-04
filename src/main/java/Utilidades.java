@@ -11,6 +11,13 @@ public class Utilidades {
         return linea; // @todo MODIFICAR PARA DEVOLVER LA CADENA LEÍDA
     }
 
+    /**
+     * @param teclado
+     * @param mensaje
+     * @param minimo
+     * @param maximo
+     * @return
+     */
     public static int leerNumero(Scanner teclado, String mensaje, int minimo, int maximo) {
         // Muestra un mensaje y lee un número por teclado (si no es un número o está fuera de rango, vuelve a
         // solicitarlo)
@@ -29,6 +36,11 @@ public class Utilidades {
         return num; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO LEÍDO
     }
 
+    /**
+     * @param teclado
+     * @param mensaje
+     * @return
+     */
     public static int leerDiaDeLaSemana(Scanner teclado, String mensaje) {
         // Muestra un mensaje, lee un día de la semana por teclado (L, M, X, J, V, S, D) y devuelve su posición
         // dentro de la semana (0-6). Si la entrada no es válida, vuelve a solicitarla
@@ -40,6 +52,10 @@ public class Utilidades {
         return pos; // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA LEÍDO
     }
 
+    /**
+     * @param dia
+     * @return
+     */
     public static int diaSemanaAPosicion(String dia) {
         if (dia == null) {
             return -1;
@@ -87,6 +103,10 @@ public class Utilidades {
         // @todo MODIFICAR PARA DEVOLVER LA POSICIÓN DEL DÍA DE LA SEMANA
     }
 
+    /**
+     * @param pos
+     * @return
+     */
     public static String posicionADiaSemana(int pos) {
         String dia = null;
         switch (pos) {

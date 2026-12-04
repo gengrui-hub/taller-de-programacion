@@ -8,6 +8,11 @@ public class Rutina {
     private final String[] estiramientos;
     private int numEstiramientos;
 
+    /**
+     * @param nombre
+     * @param maxEjercicios
+     * @param maxEstiramientos
+     */
     public Rutina(String nombre, int maxEjercicios, int maxEstiramientos) {
         this.nombre = nombre;
         this.ejercicios= new String[maxEjercicios];
@@ -17,21 +22,34 @@ public class Rutina {
         // Inicialización de la rutina
     }
 
+    /**
+     * @return
+     */
     public String getNombre() {
         // Devuelve el nombre de la rutina
         return nombre; // @todo MODIFICAR PARA DEVOLVER EL NOMBRE DE LA RUTINA
     }
 
+    /**
+     * @return
+     */
     public String[] getEjercicios() {
         // Devuelve los ejercicios de la rutina (array de longitud igual al número de ejercicios actuales)
         return Arrays.copyOf(ejercicios,numEjercicios); // @todo MODIFICAR PARA DEVOLVER LOS EJERCICIOS DE LA RUTINA
     }
 
+    /**
+     * @return
+     */
     public String[] getEstiramientos() {
         // Devuelve los estiramientos de la rutina (array de longitud igual al número de estiramientos actuales)
         return Arrays.copyOf(estiramientos,numEstiramientos); // @todo MODIFICAR PARA DEVOLVER LOS ESTIRAMIENTOS DE LA RUTINA
     }
 
+    /**
+     * @param ejercicio
+     * @return
+     */
     public boolean agregarEjercicio(String ejercicio) {
         boolean resultado = false;
         if (numEjercicios < getMaxEjercicios()) {
@@ -44,6 +62,10 @@ public class Rutina {
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL EJERCICIO
     }
 
+    /**
+     * @param estiramiento
+     * @return
+     */
     public boolean agregarEstiramiento(String estiramiento) {
         boolean resultado = false;
         if (numEstiramientos < getMaxEstiramientos()) {
@@ -56,6 +78,9 @@ public class Rutina {
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI SE HA AÑADIDO EL ESTIRAMIENTO
     }
 
+    /**
+     * @return
+     */
     public boolean ejerciciosCompletos() {
         boolean resultado = false;
         if (numEjercicios == ejercicios.length){
@@ -65,6 +90,9 @@ public class Rutina {
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS EJERCICIOS
     }
 
+    /**
+     * @return
+     */
     public boolean estiramientosCompletos() {
         boolean resultado = false;
         if (numEstiramientos == estiramientos.length){
@@ -74,17 +102,26 @@ public class Rutina {
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI ESTÁN COMPLETOS LOS ESTIRAMIENTOS
     }
 
+    /**
+     * @return
+     */
     public int numEjercicios() {
 
         // Devuelve el número de ejercicios de la rutina
         return numEjercicios; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE EJERCICIOS
     }
 
+    /**
+     * @return
+     */
     public int numEstiramientos() {
         // Devuelve el número de estiramientos de la rutina
         return numEstiramientos; // @todo MODIFICAR PARA DEVOLVER EL NÚMERO DE ESTIRAMIENTOS
     }
 
+    /**
+     * @return
+     */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -102,6 +139,9 @@ public class Rutina {
         // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
+    /**
+     * @return
+     */
     public String toRawString() {
         StringBuilder sb = new StringBuilder();
         sb.append(nombre).append("\n");
@@ -117,11 +157,17 @@ public class Rutina {
         return sb.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
 
+    /**
+     * @return
+     */
     public int getMaxEjercicios() {
         // Devuelve el máximo de ejercicios permitidos en la rutina
         return ejercicios.length; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE EJERCICIOS
     }
 
+    /**
+     * @return
+     */
     public int getMaxEstiramientos() {
         // Devuelve el máximo de estiramientos permitidos en la rutina
         return estiramientos.length; // @todo MODIFICAR PARA DEVOLVER EL MÁXIMO DE ESTIRAMIENTOS
