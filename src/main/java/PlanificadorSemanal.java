@@ -1,4 +1,7 @@
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 public class PlanificadorSemanal {
     private Rutina[] planificador;
@@ -64,5 +67,17 @@ public class PlanificadorSemanal {
      */
     public void guardarPlanEnArchivo(String nombreArchivo) throws IOException {
         // Guarda el planificador semanal en un archivo de texto
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < planificador.length; i++) {
+            String texto;
+            if (planificador[i] == null){
+                texto = "Descanso";
+            } else {
+                texto = planificador[i].getNombre();
+            }
+            sb.append(Utilidades.posicionADiaSemana(i)).append(":").append(" ").append(texto).append("\n");
+        }    
+        Files.writeString(Path.of(nombreArchivo), sb.toString(), StandardCharsets.UTF_8);
     }
 }
+
