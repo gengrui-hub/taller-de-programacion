@@ -58,7 +58,6 @@ public class PlanificadorSemanal {
         // Devuelve una representación en forma de tabla del planificador semanal
         return sb.toString(); // @todo MODIFICAR PARA DEVOLVER LA CADENA CORRECTA
     }
-    // sb
     /**
      * @param nombreArchivo
      * @throws IOException
