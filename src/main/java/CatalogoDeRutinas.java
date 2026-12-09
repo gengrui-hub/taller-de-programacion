@@ -7,15 +7,13 @@ import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 
 public class CatalogoDeRutinas {
-    private String[] catalogo;
-    private Rutina[] rutinas;
+    private Rutina[] catalogo;
     private int numRutinas;
 
     public CatalogoDeRutinas(int maxRutinasEnCatalogo) {
         // Inicialización del catálogo de rutinas
-        this.catalogo = new String[maxRutinasEnCatalogo];
+        this.catalogo = new Rutina[maxRutinasEnCatalogo];
         this.numRutinas = 0;
-        this.rutinas = new Rutina[maxRutinasEnCatalogo];
     }
 
     /**
@@ -30,7 +28,7 @@ public class CatalogoDeRutinas {
         } else if (catalogoCompleto()) {
             System.out.print("No se pueden añadir más rutinas.");
         } else {
-            rutinas[numRutinas] = rutina;
+            catalogo[numRutinas] = rutina;
             numRutinas++;
             resultado = true;
         }
@@ -45,15 +43,15 @@ public class CatalogoDeRutinas {
         // Busca rutinas cuyo nombre contenga el texto (sin distinguir mayúsculas) y devuelve todas las encontradas
         int contador = 0;
         for (int i = 0; i < numRutinas; i++) {
-            if (rutinas[i] != null && rutinas[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
+            if (catalogo[i] != null && catalogo[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
                 contador++;
             }
         }
         Rutina[] resultado = new Rutina[contador];
         int pos = 0;
         for (int i = 0; i < numRutinas; i++) {
-            if (rutinas[i] != null && rutinas[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
-                resultado[pos] = rutinas[i];
+            if (catalogo[i] != null && catalogo[i].getNombre().toLowerCase().contains(texto.toLowerCase())) {
+                resultado[pos] = catalogo[i];
                 pos++;
             }
         }
@@ -68,7 +66,7 @@ public class CatalogoDeRutinas {
         // Guarda las rutinas en un archivo de texto
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < numRutinas; i++) {
-            sb.append(rutinas[i].toRawString());
+            sb.append(catalogo[i].toRawString());
         }
         Files.writeString(Path.of(nombreArchivo), sb.toString(), StandardCharsets.UTF_8);
     }
@@ -111,7 +109,7 @@ public class CatalogoDeRutinas {
     public boolean catalogoCompleto() {
         // Comprueba si el catálogo de rutinas está completo
         boolean resultado = false;
-        if (numRutinas == rutinas.length) {
+        if (numRutinas == catalogo.length) {
             resultado = true;
         }
         return resultado; // @todo MODIFICAR PARA DEVOLVER SI ESTÁ COMPLETO
@@ -131,17 +129,17 @@ public class CatalogoDeRutinas {
     public void eliminarRutina(Rutina seleccionada) {
         int pos = -1;
         for (int i = 0; i < numRutinas; i++) {
-            if (rutinas[i] == seleccionada) {
+            if (catalogo[i] == seleccionada) {
                 pos = i;
             }
         }
         if (pos != -1) {
             for (int i = pos; i < numRutinas-1; i++) {
 
-                rutinas[i] = rutinas[i + 1];
+                catalogo[i] = catalogo[i + 1];
             }
             numRutinas--;
-            rutinas[numRutinas] = null;
+            catalogo[numRutinas] = null;
             // Elimina una rutina del catálogo
         }
     }
