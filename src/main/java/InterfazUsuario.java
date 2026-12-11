@@ -6,10 +6,25 @@ public class InterfazUsuario {
     private int maxEjercicios;
     private int maxEstiramientos;
 
+    /**
+     * @param maxEjercicios
+     * @param maxEstiramientos
+     * @param maxRutinasEnCatalogo
+     */
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo) {
         // Inicialización de la herramienta de entrenamiento
+        this.maxEjercicios = maxEjercicios;
+        this.maxEstiramientos = maxEstiramientos;
+        this.catalogo = new CatalogoDeRutinas(maxRutinasEnCatalogo);
+        this.planificador = new PlanificadorSemanal();
     }
 
+    /**
+     * @param maxEjercicios
+     * @param maxEstiramientos
+     * @param maxRutinasEnCatalogo
+     * @param archivoRutinas
+     */
     public InterfazUsuario(int maxEjercicios, int maxEstiramientos, int maxRutinasEnCatalogo, String archivoRutinas) {
         this(maxEjercicios, maxEstiramientos, maxRutinasEnCatalogo);
 
@@ -22,8 +37,33 @@ public class InterfazUsuario {
         scanner.close();
     }
 
+    /**
+     * @param scanner
+     */
     private void menuPrincipal(Scanner scanner) {
         // Muestra el menú principal y gestiona la entrada del usuario para dirigirlo a la opción seleccionada
+        int opcion = 0;
+        while (opcion != 7){
+            System.out.println("--- Menú Principal ---");
+            System.out.println("1. Agregar Rutina");
+            System.out.println("2. Consultar/Editar Rutina");
+            System.out.println("3. Planificar Entrenamientos");
+            System.out.println("4. Guardar Rutinas");
+            System.out.println("5. Cargar Rutinas");
+            System.out.println("6. Guardar Plan Semanal");
+            System.out.println("7. Salir");
+            System.out.println();
+            opcion = Utilidades.leerNumero(scanner,"Elige una opción: ",1,7);
+            switch (opcion){
+                case 1 -> agregarRutina(scanner);
+                case 2 -> consultarRutina(scanner);
+                case 3 -> planificarEntrenamientos(scanner);
+                case 4 -> guardarRutinas(scanner);
+                case 5 -> cargarRutinas(scanner);
+                case 6 -> guardarPlanSemanal(scanner);
+                default -> {}
+            }
+        }
     }
 
     private void agregarRutina(Scanner scanner) {

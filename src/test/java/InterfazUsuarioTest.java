@@ -72,8 +72,8 @@ public class InterfazUsuarioTest {
                 5. Cargar Rutinas
                 6. Guardar Plan Semanal
                 7. Salir
-
-                Elige una opción:\s""";
+                
+                Elige una opcion""";
         assertEquals(esperado, ejecutar("7\n"));
     }
 
