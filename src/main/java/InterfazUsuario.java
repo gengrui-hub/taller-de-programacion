@@ -100,23 +100,92 @@ public class InterfazUsuario {
 
     private void consultarRutina(Scanner scanner) {
         // Busca una rutina por su nombre y activa el menú de edición
+        Rutina[] rutinas = buscarRutinaPorNombre(scanner);
+        if (rutinas.length == 0) {
+            System.out.println("No se encontraron rutinas.");
+            return;
+        }
+        Rutina seleccionada = seleccionarRutina(scanner, rutinas);
+        editarRutina(scanner, seleccionada);
     }
 
+    /**
+     *
+     * @param scanner
+     * @return
+     */
     private Rutina buscarRutinaPorNombre(Scanner scanner) {
         // Solicita al usuario un texto para buscar y seleccionar una rutina por su nombre
-        return null; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA (null si el usuario cancela)
+        Rutina rutinas = null;
+        boolean terminar = false;
+        while (!terminar) {
+            String nomRutina = Utilidades.leerCadena(scanner, "Introduce el texto de la rutina a buscar (-FIN- para volver): ");
+            if (nomRutina.equalsIgnoreCase("-FIN-")) {
+                terminar = true;
+            } else {
+                Rutina[] encontradas = catalogo.buscarRutinaPorNombre(nomRutina);
+                if (encontradas.length == 0) {
+                    System.out.println("No se encontraron rutinas.");
+                } else {
+                    rutinas = seleccionarRutina(scanner, encontradas);
+                    terminar = true;
+                }
+            }
+        }
+        return rutinas; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA (null si el usuario cancela)
     }
 
     private void editarRutina(Scanner scanner, Rutina seleccionada) {
         // Pantalla de edición de rutina
+        StringBuilder sb = new StringBuilder();
+        sb.append("1. ").append("Añadir ").append("ejercicio").append("\n");
+        sb.append("2. ").append("Añadir ").append("estiramiento").append("\n");
+        sb.append("3. ").append("Eliminar ").append("rutina").append("\n");
+        sb.append("4. ").append("Volver").append("\n");
+        int opcion = Utilidades.leerNumero(scanner, "Elige una opción: ", 1, 4);
+        switch (opcion) {
+            case 1 ->
+                    seleccionada.agregarEjercicio(Utilidades.leerCadena(scanner, "Introduce el ejercicio a añadir: "));
+            case 2 ->
+                    seleccionada.agregarEstiramiento(Utilidades.leerCadena(scanner, "Introduce el estiramiento a añadir: "));
+            case 3 -> {
+                catalogo.eliminarRutina(seleccionada);
+                System.out.println("Rutina eliminada.");
+            }
+            case 4 -> menuPrincipal(scanner);
+        }
     }
 
+    /**
+     *
+     * @param scanner
+     * @param rutinas
+     * @return
+     */
     private Rutina seleccionarRutina(Scanner scanner, Rutina[] rutinas) {
         // Muestra las rutinas encontradas y solicita al usuario que elija una
-        return null; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA
+        StringBuilder sb = new StringBuilder();
+        sb.append("Rutinas encontradas:").append("\n");
+        for (int i = 0; i < rutinas.length; i++) {
+            sb.append(i + 1).append(". ").append(rutinas[i]).append("\n");
+        }
+        int opcion = Utilidades.leerNumero(scanner, "Elige una rutina: ", 1, rutinas.length);
+        Rutina selccionada = rutinas[opcion - 1];
+        return selccionada; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA
     }
 
     private void planificarEntrenamientos(Scanner scanner) {
+        System.out.println("Planificación de entrenamientos para la semana:");
+        System.out.print(planificador);
+        int indice = 0;
+        indice = Utilidades.leerDiaDeLaSemana(scanner, "Introduce el día de la semana (L, M, X, J, V, S, D): ");
+        Rutina seleccionada = buscarRutinaPorNombre(scanner);
+        if (seleccionada != null) {
+            planificador.agregarEntrenamiento(indice, seleccionada);
+            System.out.println("Rutina planificada para " + Utilidades.posicionADiaSemana(indice));
+        }
+
+
         // Inicia el proceso de planificación de entrenamientos
     }
 
@@ -132,19 +201,18 @@ public class InterfazUsuario {
     }
 
     private void cargarRutinas(Scanner scanner) {
-
+        // Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo
         String nombre = Utilidades.leerCadena(scanner, "Introduce la ruta del archivo de donde cargar las rutinas: ");
         try {
             catalogo.cargarRutinasDeArchivo(nombre, maxEjercicios, maxEstiramientos);
             System.out.println("Rutinas cargadas desde " + nombre);
         } catch (IOException e) {
-            System.out.println("Error al cargar el archivo");
+            System.out.println("Error al cargar el archivo.");
         }
     }
-    // Solicita al usuario un nombre de archivo y carga las rutinas desde ese archivo
-
 
     private void guardarPlanSemanal(Scanner scanner) {
+        // Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo
         String nombre = Utilidades.leerCadena(scanner, "Introduce el nombre del archivo donde guardar el plan semanal: ");
         try {
             planificador.guardarPlanEnArchivo(nombre);
@@ -153,6 +221,5 @@ public class InterfazUsuario {
             System.out.println("Error al guardar el archivo.");
         }
     }
-    // Solicita al usuario un nombre de archivo y guarda el plan semanal en ese archivo
 }
 

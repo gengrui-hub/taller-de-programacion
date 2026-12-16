@@ -73,7 +73,7 @@ public class InterfazUsuarioTest {
                 6. Guardar Plan Semanal
                 7. Salir
                 
-                Elige una opcion""";
+                Elige una opción:\s""";
         assertEquals(esperado, ejecutar("7\n"));
     }
 
