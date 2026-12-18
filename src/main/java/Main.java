@@ -17,7 +17,7 @@ public class Main {
                     new InterfazUsuario(a, b, c, args[3]).iniciar();
                 }
             } else {
-                System.out.println("Uso: java Main [archivoRutinas]");
+                System.out.println("Uso: java Main <maxEjerciciosPorRutina> <maxEstiramientosPorRutina> <maxRutinasEnCatalogo> [archivoRutinas]");
             }
         } catch (Exception e) {
             System.out.println("Error inesperado: " + e.getMessage());
