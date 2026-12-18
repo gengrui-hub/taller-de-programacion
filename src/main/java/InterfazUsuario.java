@@ -99,6 +99,7 @@ public class InterfazUsuario {
             System.out.println("No se pudo añadir la rutina.");
         }
     }
+    //sb
 
     private void consultarRutina(Scanner scanner) {
         // Busca una rutina por su nombre y activa el menú de edición
