@@ -57,10 +57,11 @@ public class Utilidades {
      * @return
      */
     public static int diaSemanaAPosicion(String dia) {
-        if (dia == null) {
-            return -1;
-        }
         int pos = 0;
+        if (dia == null) {
+            pos = -1;
+        }
+
         switch (dia) {
             case "L":
             case "l":
