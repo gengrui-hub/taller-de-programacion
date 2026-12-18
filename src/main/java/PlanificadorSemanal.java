@@ -76,7 +76,7 @@ public class PlanificadorSemanal {
                 texto = planificador[i].getNombre();
             }
             sb.append(Utilidades.posicionADiaSemana(i)).append(":").append(" ").append(texto).append("\n");
-        }    
+        }
         Files.writeString(Path.of(nombreArchivo), sb.toString(), StandardCharsets.UTF_8);
     }
 }
