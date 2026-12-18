@@ -100,23 +100,6 @@ public class InterfazUsuario {
 
     private void consultarRutina(Scanner scanner) {
         // Busca una rutina por su nombre y activa el menú de edición
-        Rutina[] rutinas = buscarRutinaPorNombre(scanner);
-        if (rutinas.length == 0) {
-            System.out.println("No se encontraron rutinas.");
-            return;
-        }
-        Rutina seleccionada = seleccionarRutina(scanner, rutinas);
-        editarRutina(scanner, seleccionada);
-    }
-
-    /**
-     *
-     * @param scanner
-     * @return
-     */
-    private Rutina buscarRutinaPorNombre(Scanner scanner) {
-        // Solicita al usuario un texto para buscar y seleccionar una rutina por su nombre
-        Rutina rutinas = null;
         boolean terminar = false;
         while (!terminar) {
             String nomRutina = Utilidades.leerCadena(scanner, "Introduce el texto de la rutina a buscar (-FIN- para volver): ");
@@ -127,12 +110,22 @@ public class InterfazUsuario {
                 if (encontradas.length == 0) {
                     System.out.println("No se encontraron rutinas.");
                 } else {
-                    rutinas = seleccionarRutina(scanner, encontradas);
+                    Rutina selecionada = seleccionarRutina(scanner, encontradas);
+                    editarRutina(scanner, selecionada);
                     terminar = true;
                 }
             }
         }
-        return rutinas; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA (null si el usuario cancela)
+    }
+
+    /**
+     *
+     * @param scanner
+     * @return
+     */
+    private Rutina buscarRutinaPorNombre(Scanner scanner) {
+        // Solicita al usuario un texto para buscar y seleccionar una rutina por su nombre
+        return null; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA (null si el usuario cancela)
     }
 
     private void editarRutina(Scanner scanner, Rutina seleccionada) {
@@ -152,7 +145,7 @@ public class InterfazUsuario {
                 catalogo.eliminarRutina(seleccionada);
                 System.out.println("Rutina eliminada.");
             }
-            case 4 -> menuPrincipal(scanner);
+            default -> {}
         }
     }
 
@@ -164,14 +157,12 @@ public class InterfazUsuario {
      */
     private Rutina seleccionarRutina(Scanner scanner, Rutina[] rutinas) {
         // Muestra las rutinas encontradas y solicita al usuario que elija una
-        StringBuilder sb = new StringBuilder();
-        sb.append("Rutinas encontradas:").append("\n");
+        System.out.println("Rutinas encontradas:");
         for (int i = 0; i < rutinas.length; i++) {
-            sb.append(i + 1).append(". ").append(rutinas[i]).append("\n");
+            System.out.println((i + 1) + ". " + rutinas[i]);
         }
         int opcion = Utilidades.leerNumero(scanner, "Elige una rutina: ", 1, rutinas.length);
-        Rutina selccionada = rutinas[opcion - 1];
-        return selccionada; // @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA
+        return rutinas[opcion - 1];// @todo MODIFICAR PARA DEVOLVER LA RUTINA SELECCIONADA
     }
 
     private void planificarEntrenamientos(Scanner scanner) {
