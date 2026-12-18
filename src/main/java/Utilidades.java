@@ -146,5 +146,5 @@ public class Utilidades {
         // correspondiente a una posición dentro de la semana (0-6), o "Desconocido" si no es válida
         // @todo MODIFICAR PARA DEVOLVER EL DÍA DE LA SEMANA
     }
-    //sb
+
 }
